@@ -1,0 +1,201 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap');
+
+* {
+    margin: 0;
+
+    font-family: "JetBrains Mono", monospace;
+    font-optical-sizing: auto;
+    font-weight: 500;
+    font-style: normal;
+    font-size: 16px;
+}
+
+body {
+    box-sizing: border-box;
+    padding: 32px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-items: center;
+    gap: 32px;
+
+    width: 100%;
+}
+
+main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+    width: 100%;
+    max-width: 640px;
+}
+
+/* MARK: Кнопка */
+
+button {
+    padding: 8px 12px;
+    background-color: rgba(128, 128, 128, 0.2);
+    color: black;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: rgba(128, 128, 128, 0.4);
+}
+
+button:disabled {
+    color: rgba(128, 128, 128, 0.4);
+}
+
+/* MARK: Поле ввода */
+
+#task_input {
+    flex: 1;
+    font-size: 16px;
+    padding: 10px 12px;
+    border-radius: 8px;
+
+    box-sizing: border-box;
+    outline: none;
+    border: 2px black solid;
+
+    font-family: "JetBrains Mono", monospace;
+    font-optical-sizing: auto;
+    font-weight: 500;
+    font-style: normal;
+    font-size: 16px;
+}
+
+/* MARK: Список задач */
+
+#task_list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+
+    overflow-y: scroll;
+    overflow-x: hidden;
+    max-height: 50vh;
+
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+#task_list:empty::after {
+    content: "Добавьте задания сверху";
+    color: gray;
+}
+
+/* MARK: Скролл-бар */
+
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #888;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
+
+/* MARK: Задача */
+
+.task {
+    display: flex;
+    flex-direction: row;
+    gap: 8px;
+
+    padding: 4px;
+    border-radius: 8px;
+
+    justify-items: center;
+    align-items: center;
+}
+
+.task:hover {
+    background-color: rgba(1, 1, 1, 0.1);
+}
+
+/* MARK: Чек-бокс задачи */
+
+.task_checkbox {
+    box-sizing: border-box;
+    width: 24px;
+    height: 24px;
+
+    min-width: 24px;
+    min-height: 24px;
+
+    border: 2px solid black;
+    border-radius: 4px;
+
+    background-color: white;
+
+    display: flex;
+    text-align: center;
+    cursor: pointer;
+}
+
+.checked .task_checkbox::after {
+    width: 20px;
+    height: 20px;
+
+    min-width: 20px;
+    min-height: 20px;
+
+    content: url("checkmark.svg");
+}
+
+/* MARK: Текст задачи */
+
+.task_text {
+    cursor: default;
+    flex: 1;
+
+    font-size: 16px;
+
+    height: min-content;
+    text-overflow: ellipsis;
+    overflow-x: hidden;
+    word-break: break-all;
+
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+.checked .task_text {
+    text-decoration: line-through;
+    color: rgba(1, 1, 1, 0.3);
+}
+
+/* MARK: Кнопка удаления задачи */
+
+.task_remove {
+    visibility: hidden;
+}
+
+.task_remove:hover {
+    background-color: rgba(1, 1, 1, 0.1);
+    border-radius: 4px;
+}
+
+.task:hover .task_remove {
+    visibility: visible;
+}
+
+.controls {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
